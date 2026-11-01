@@ -22,9 +22,22 @@ Uso:
 
 O `--gap` é o maior buraco entre medições que se aceita interpolar. Sobre o histórico
 fragmentado de antes de 27/10 foi preciso 240 min; com coleta contínua, use 20.
+
+**Cada estratégia é avaliada nos cenários em que ela tem dado**, e não num conjunto
+comum a todas. Elas não consultam o juiz com a mesma fome: o oráculo pede a fila de
+toda candidata em todo instante futuro do `branch and bound`, enquanto o guloso e o
+`plano+persist` só pedem a do instante atual. Descartar o cenário inteiro quando a mais
+faminta falha fazia a amostra da decisão depender de uma estratégia que **não é
+candidata a produto** — medido em 31/10/2026 sobre os 4 dias de coleta contínua, com
+`--gap 20`: 4 cenários pelo critério antigo contra 7 por este, e o ganho do
+`plano+persist` passou de -4,8% para -5,1%, com 5 vitórias em 7.
+
+Por isso cada linha do relatório traz o seu próprio `n`: comparar médias de amostras
+diferentes sem dizer o tamanho de cada uma esconderia justamente o que mudou.
 """
 
 import argparse
+import contextlib
 import itertools
 import random
 import statistics
@@ -148,16 +161,29 @@ def executar(mundo: Mundo, estrategia: str, d, inicio: float, alvos: list[str]) 
 
 
 def resumo(sub: list, titulo: str) -> None:
-    base = [r["guloso"] for _, _, r in sub]
-    print(f"{titulo}  (n={len(sub)}, guloso médio {statistics.mean(base):.1f} min)")
+    """Compara cada estratégia com o guloso, cada uma no subconjunto em que tem dado.
+
+    A porcentagem sai sobre o guloso **do mesmo subconjunto**: dividir pela média geral
+    compararia a diferença de uma amostra com a linha de base de outra.
+    """
+    base = [r["guloso"] for _, _, r in sub if "guloso" in r]
+    if not base:
+        return
+    print(f"{titulo}  (n={len(base)}, guloso médio {statistics.mean(base):.1f} min)")
     for e in ESTRATEGIAS[1:]:
-        dif = [r[e] - r["guloso"] for _, _, r in sub]
+        pares = [(r[e], r["guloso"]) for _, _, r in sub if e in r and "guloso" in r]
+        if not pares:
+            print(f"  {e:14} sem cenário com dado")
+            continue
+        dif = [plano - guloso for plano, guloso in pares]
+        base_e = statistics.mean([guloso for _, guloso in pares])
         ganha = sum(x < -0.5 for x in dif)
         perde = sum(x > 0.5 for x in dif)
         media = statistics.mean(dif)
         print(
-            f"  {e:14} vs guloso {media:+6.1f} min ({media / statistics.mean(base):+.1%})"
+            f"  {e:14} vs guloso {media:+6.1f} min ({media / base_e:+.1%})"
             f"  ganha {ganha:3}  perde {perde:3}  empata {len(dif) - ganha - perde:3}"
+            f"   n={len(dif)}"
         )
 
 
@@ -173,7 +199,8 @@ def main() -> None:
 
     mundo = Mundo(args)
     dias = sorted({d for _, d in mundo.serie})
-    resultados, descartados = [], 0
+    resultados, sem_base = [], 0
+    comparaveis: dict[str, int] = defaultdict(int)
     for d in dias:
         candidatas = sorted(a for (a, dd), pts in mundo.serie.items() if dd == d and len(pts) >= 3)
         if len(candidatas) < args.alvos:
@@ -181,15 +208,26 @@ def main() -> None:
         for inicio in INICIOS:
             for s in SEMENTES:
                 alvos = random.Random(f"{d}-{inicio}-{s}").sample(candidatas, args.alvos)
-                try:
-                    r = {e: executar(mundo, e, d, inicio, alvos) for e in ESTRATEGIAS}
-                except ForaDosDadosError:
-                    descartados += 1
+                r = {}
+                for e in ESTRATEGIAS:
+                    # Só esta estratégia sai do cenário; as outras seguem comparáveis.
+                    with contextlib.suppress(ForaDosDadosError):
+                        r[e] = executar(mundo, e, d, inicio, alvos)
+                # Sem o guloso não há linha de base, e aí o cenário não serve a ninguém.
+                if "guloso" not in r:
+                    sem_base += 1
                     continue
+                for e in r:
+                    comparaveis[e] += 1
                 resultados.append((d, inicio, r))
 
     print(f"desde={args.desde} gap={args.gap} borda={args.borda} dur={args.dur} alvos={args.alvos}")
-    print(f"dias: {len(dias)}; cenários válidos: {len(resultados)}; descartados: {descartados}\n")
+    print(f"dias: {len(dias)}; cenários com linha de base: {len(resultados)}; sem ela: {sem_base}")
+    print(
+        "comparáveis por estratégia: "
+        + ", ".join(f"{e}={comparaveis[e]}" for e in ESTRATEGIAS[1:])
+        + "\n"
+    )
     if not resultados:
         return
 
