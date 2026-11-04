@@ -17,7 +17,7 @@ dia.
 
 [![CI](https://github.com/GabrielFDA7/nextup/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielFDA7/nextup/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
-![Testes](https://img.shields.io/badge/testes-194-brightgreen)
+![Testes](https://img.shields.io/badge/testes-946-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 <p align="center">
@@ -167,12 +167,12 @@ nextup --lat 28.42037 --lon -81.58031           # para onde ir, considerando a d
 ## Testes
 
 ```bash
-pytest -m "not e2e"     # 173 testes, ~7s — o ciclo rápido
+pytest -m "not e2e"     # 745 testes, ~7s — o ciclo rápido
 pytest                  # tudo, incluindo interface em navegador real
 ruff check . && ruff format --check .
 ```
 
-**194 testes, e nenhum deles toca a internet.** As respostas reais da ThemeParks.wiki
+**946 testes, e nenhum deles toca a internet.** As respostas reais da ThemeParks.wiki
 foram capturadas em `tests/fixtures/` e são devolvidas pelo `respx`, o que torna possível
 testar o que a API real nunca entregaria sob demanda: erro 503, conexão derrubada no meio
 da requisição, contrato de dados alterado.
@@ -185,7 +185,7 @@ Três garantias que os testes protegem e valem destaque:
 - **A arquitetura.** `test_arquitetura.py` lê o código-fonte e falha se algum módulo de
   `core/` importar `httpx`, `asyncio` ou `clients/`. A regra de dependência não vive só na
   documentação.
-- **A interface.** 21 testes em Chromium verificam o que nenhum teste de API alcança: que
+- **A interface.** 201 testes em Chromium verificam o que nenhum teste de API alcança: que
   o mapa carrega, que negar o GPS não quebra o app e que a tela não rola de lado no
   celular.
 
