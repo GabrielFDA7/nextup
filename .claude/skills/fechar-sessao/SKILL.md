@@ -1,6 +1,6 @@
 ---
 name: fechar-sessao
-description: Use ao encerrar uma sessão de trabalho no NextUp — quando o Gabriel disser "vamos fechar", "por hoje é isso", "pode registrar", ou quando uma entrega for concluída e commitada. Também use antes de um `/compact` que encerre o assunto. Cobre o registro obrigatório dos prompts em docs/PROMPTS.md, as decisões na seção 10 de docs/PROJETO.md, a atualização do CLAUDE.md e os commits.
+description: Use ao encerrar uma sessão de trabalho no NextUp — quando o Gabriel disser "vamos fechar", "por hoje é isso", "pode registrar", ou quando uma entrega for concluída e commitada. Também use antes de um `/compact` que encerre o assunto. Cobre as decisões na seção 10 de docs/PROJETO.md, a atualização do CLAUDE.md e os commits.
 ---
 
 # Fechamento de sessão — NextUp
@@ -9,43 +9,12 @@ O registro **faz parte da entrega**, não é burocracia: este é o projeto princ
 portfólio do Gabriel, e o histórico é lido por recrutador. Uma sessão sem registro é
 trabalho feito que ninguém consegue avaliar.
 
-> ⚠️ **O item 1 é exigência explícita do Gabriel.** Se a sessão acabar sem ele, o combinado
-> foi quebrado. Na dúvida sobre o resto, faça ao menos esse.
+> Prompts não são registrados (Gabriel, 16/11/2026). `docs/PROMPTS.md` guarda só os destaques,
+> escolhidos a dedo; não acrescente prompts a ele sem o Gabriel pedir.
 
 ---
 
-## 1. Os prompts, na íntegra — `docs/PROMPTS.md`
-
-**Sem corrigir digitação, sem reescrever, sem resumir.** O valor do arquivo está em mostrar
-como o pedido real virou a entrega real; um prompt "arrumado" apaga justamente isso.
-
-Cada entrada leva:
-
-```markdown
-### Prompt #0XX
-**Data:** DD/MM/AAAA
-**Contexto:** (o que estava acontecendo no projeto neste momento)
-
-```
-(prompt exatamente como foi escrito)
-```
-
-**O que resultou:** (arquivos, decisões, o que ficou pendente)
-```
-
-Há um modelo comentado no fim do arquivo. A numeração é contínua entre sessões — confira
-o último número antes de escrever.
-
-**Inclua os erros.** As entradas mais valiosas do arquivo são as que registram o que deu
-errado: o teste que fingia testar (7.3), a asserção de guarda que pegou o cenário inerte
-(7.4), o Disneyland Paris quebrado desde a Fase 1. Elas mostram método, e método é o que
-diferencia um portfólio.
-
-**Credenciais nunca entram.** Senha ou connection string no registro vira `***`.
-
----
-
-## 2. As decisões — seção 10 de `docs/PROJETO.md`
+## 1. As decisões — seção 10 de `docs/PROJETO.md`
 
 Toda decisão técnica tomada na sessão vira uma linha da tabela:
 
@@ -59,7 +28,7 @@ faixa"` é o que alguém consegue julgar — ou contestar — daqui a seis meses
 
 ---
 
-## 3. Se uma fase foi concluída
+## 2. Se uma fase foi concluída
 
 - Marcar a linha na tabela da fase (seção 7) com ✅ e a data
 - Atualizar o **cabeçalho de status** no topo do `PROJETO.md`
@@ -73,7 +42,7 @@ quando ela erra.
 
 ---
 
-## 4. Os commits
+## 3. Os commits
 
 Conventional Commits com descrição em português: `feat:`, `fix:`, `docs:`, `chore:`,
 `ci:`, `test:`, `refactor:`. **Pequenos e temáticos** — a divisão que tem funcionado é
@@ -89,7 +58,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
 ---
 
-## 5. Armadilhas desta máquina
+## 4. Armadilhas desta máquina
 
 O Gabriel desenvolve em **Windows com PowerShell 5.1**; a ferramenta Bash falha no `fork`.
 
@@ -112,7 +81,7 @@ Para anexar blocos longos de markdown, escreva um `.txt` no scratchpad e junte c
 
 ---
 
-## 6. Antes de dar por encerrado
+## 5. Antes de dar por encerrado
 
 ```powershell
 .venv\Scripts\python.exe -m ruff check .

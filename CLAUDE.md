@@ -499,9 +499,8 @@ A dependência é **unidirecional**:
 **Documentação — obrigatório**
 - Toda decisão técnica entra na tabela da **seção 10** de `docs/PROJETO.md`.
 - Conclusão de fase atualiza a **seção 7** e o cabeçalho de status.
-- **Ao final de cada sessão, registrar os prompts do Gabriel na íntegra em
-  `docs/PROMPTS.md`** — sem corrigir digitação, com o contexto e o que resultou. É
-  exigência explícita dele.
+- **Prompts não são mais registrados** (Gabriel, 16/11/2026). `docs/PROMPTS.md` guarda só os
+  destaques, escolhidos a dedo, que mostram método. Não acrescentar prompts a ele sem o Gabriel pedir.
 
 ---
 

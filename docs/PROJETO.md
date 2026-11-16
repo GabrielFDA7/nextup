@@ -387,7 +387,7 @@ nextup/
 │
 ├── docs/
 │   ├── PROJETO.md              # Este documento
-│   └── PROMPTS.md              # Registro de prompts
+│   └── PROMPTS.md              # Prompts em destaque
 │
 ├── src/
 │   └── nextup/
